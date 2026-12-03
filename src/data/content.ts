@@ -4,7 +4,7 @@ export const couple = {
   first: 'Isaac',
   second: 'Kaitlyn',
   date: 'November 18',
-  rsvpBy: '[RSVP Deadline]',
+  rsvpBy: 'May 18',
 };
 
 export interface StoryChapter {
@@ -32,7 +32,7 @@ export const story: StoryChapter[] = [
 ];
 
 // Optional: drop a photo in /public and set e.g. '/our-photo.jpg'
-export const storyPhoto: string | null = null;
+export const storyPhoto: string | null = '/wedding_site_photo.JPEG';
 
 export interface Venue {
   label: string;

@@ -336,12 +336,6 @@ button {
   font-size: clamp(1.1rem, 2.2vw, 1.35rem);
   font-style: italic;
 }
-.hero__meta-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--rose);
-}
 
 .hero__actions {
   display: flex;
@@ -570,6 +564,63 @@ button {
   list-style: none;
 }
 
+.timeline__segment + .timeline__segment {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+/* Venue card sits on the spine; its sand background masks the line behind it */
+.timeline__venue {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto clamp(1rem, 3vw, 1.5rem);
+  padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem);
+  text-align: center;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+}
+.timeline__venue-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3.2vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.timeline__venue-address {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+.timeline__venue-link {
+  position: relative;
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--rose);
+  text-decoration: none;
+}
+.timeline__venue-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transition: transform 0.6s var(--ease);
+}
+.timeline__venue-link:hover::after {
+  transform: scaleX(1);
+}
+
 .timeline__row {
   display: grid;
   grid-template-columns: 1fr 4rem 1fr;
@@ -653,8 +704,15 @@ button {
 .rsvp__reveal-inner {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
   padding-top: 0.25rem;
+}
+/* Spacing via padding (not gap/margin) so nested collapsing fields animate to a true zero height */
+.rsvp__card .rsvp__reveal-inner > * + *,
+.rsvp__card .rsvp__reveal-inner > .rsvp__reveal > .field {
+  padding-top: 2rem;
+}
+.rsvp__card .rsvp__reveal-inner > .rsvp__reveal {
+  padding-top: 0;
 }
 
 .rsvp__submit {
@@ -753,26 +811,48 @@ button {
   align-self: flex-start;
 }
 .stepper button {
-  width: 2.5rem;
-  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1px solid var(--line);
   border-radius: 50%;
   font-size: 1.2rem;
-  transition: background 0.4s var(--ease), color 0.4s var(--ease);
+  line-height: 1;
+  transition: background 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s var(--ease),
+    opacity 0.5s var(--ease);
 }
 .stepper button:hover:not(:disabled) {
   background: var(--espresso);
+  border-color: var(--espresso);
   color: var(--cream);
 }
 .stepper button:disabled {
-  opacity: 0.35;
+  opacity: 0.3;
   cursor: default;
 }
-.stepper output {
-  min-width: 1.5rem;
-  text-align: center;
+/* Fixed slot: numbers glide in/out on top of each other without shifting the buttons */
+.stepper__value {
+  position: relative;
+  width: 2.5rem;
+  height: 2.75rem;
+  overflow: hidden;
+}
+.stepper__value output {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
   font-family: var(--font-serif);
   font-size: 1.75rem;
+  font-variant-numeric: lining-nums;
+}
+
+.field__hint {
+  font-size: 0.85rem;
+  font-style: italic;
+  font-family: var(--font-serif);
+  color: rgba(62, 38, 36, 0.65);
 }
 
 /* ---------- Footer ---------- */
