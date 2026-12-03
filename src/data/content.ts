@@ -32,13 +32,15 @@ export const story: StoryChapter[] = [
 ];
 
 // Optional: drop a photo in /public and set e.g. '/our-photo.jpg'
-export const storyPhoto: string | null = '/wedding_site_photo.JPEG';
+export const storyPhoto: string | null = '/our-story.jpg';
+export const stSpyridonIcon = '/saint_spyridon_icon.jpg'
 
 export interface Venue {
   label: string;
   name: string;
   address: string;
   mapsQuery: string;
+  icon?: { src: string; alt: string };
 }
 
 export interface ScheduleEvent {
@@ -60,6 +62,7 @@ export const schedule: ScheduleSegment[] = [
       name: 'St. Spyridon Orthodox Christian Church',
       address: 'Upland, California',
       mapsQuery: 'St. Spyridon Orthodox Church, Upland, CA',
+      icon: { src: '/saint_spyridon_icon.jpg', alt: 'Icon of St. Spyridon' },
     },
     events: [
       { time: '3:00 PM', title: 'Ceremony', detail: 'An Orthodox Christian wedding · until 4:30 PM' },

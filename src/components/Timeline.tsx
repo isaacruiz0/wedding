@@ -37,12 +37,31 @@ export function Timeline() {
 function VenueMarker({ venue }: { venue: Venue }) {
   return (
     <motion.div
-      className="timeline__venue"
+      className={`timeline__venue ${venue.icon ? 'timeline__venue--with-icon' : ''}`}
       initial={{ opacity: 0, y: 24, scale: 0.96, filter: 'blur(6px)' }}
       whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.8 }}
+      viewport={{ once: true, amount: 0.6 }}
       transition={{ duration: 1.1, ease }}
     >
+      {venue.icon && (
+        // Arched niche resting on the card's top edge; the icon settles in after the card appears
+        <motion.figure
+          className="timeline__venue-icon"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.2, delay: 0.35, ease }}
+        >
+          <motion.img
+            src={venue.icon.src}
+            alt={venue.icon.alt}
+            initial={{ scale: 1.25 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 2, delay: 0.35, ease }}
+          />
+        </motion.figure>
+      )}
       <p className="eyebrow">{venue.label}</p>
       <h3 className="timeline__venue-name">{venue.name}</h3>
       <p className="timeline__venue-address">{venue.address}</p>
